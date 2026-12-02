@@ -10,6 +10,8 @@
 <br/>
 
 <!-- 3. PROJECT CARDS -->
+
+<table>
   <tr>
     <td><a href="https://github.com/theatiff/theatiff"><img src="assets/project-theatiff.svg" width="410" alt="theatiff"/></a></td>
     <td><a href="https://github.com/theatiff/Retro-Arcade"><img src="assets/project-retro-arcade.svg" width="410" alt="Retro-Arcade"/></a></td>
@@ -18,6 +20,7 @@
     <td><a href="https://github.com/theatiff/Perform-Predict"><img src="assets/project-perform-predict.svg" width="410" alt="Perform-Predict"/></a></td>
     <td><a href="https://github.com/theatiff/Resumify"><img src="assets/project-resumify.svg" width="410" alt="Resumify"/></a></td>
   </tr>
+</table>
 
 <!-- 4. POWERS -->
 <img src="assets/powers.svg" width="100%" alt="Powers: most used languages"/>
