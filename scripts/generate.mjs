@@ -3,7 +3,7 @@ import fs from "node:fs";
 
 const USER = "theatiff";
 const PROJECTS = ["theatiff", "Retro-Arcade", "Perform-Predict", "Resumify"];
-const INTRO = "I'm Atif Khan, an M.Tech student in Artificial Intelligence & Machine Learning, passionate about building intelligent applications and exploring new technologies.";
+const INTRO = "Hey, I'm Atif 👋 An M.Tech AI & ML student who loves exploring technology and building cool things. Currently learning, experimenting, breaking code, fixing bugs, and turning ideas into projects! 🚀";
 const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
 const LANG = { // [glyph, colour, glyph colour]
