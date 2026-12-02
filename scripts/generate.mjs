@@ -1,5 +1,4 @@
-// Generates the animated SVG cards in /assets from live GitHub data (profile photo included).
-// Run: GITHUB_TOKEN=xxx node scripts/generate.mjs   (works offline too, using data/fallback.json)
+
 import fs from "node:fs";
 
 const USER = "theatiff";
@@ -14,7 +13,7 @@ const LANG = { // [glyph, colour, glyph colour]
 };
 const lc = (l) => (LANG[l] || ["?", "#22d3ee"])[1];
 
-/* ---------- helpers ---------- */
+                                    /* ---------- helpers ---------- */
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const fmt = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + "k" : String(n));
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
@@ -30,9 +29,9 @@ function wrap(s, max, lines = 9) {
 const b64 = (buf, mime) => `data:${mime};base64,${Buffer.from(buf).toString("base64")}`;
 const fileUri = (p) => (p && fs.existsSync(p) ? b64(fs.readFileSync(p), "image/png") : null);
 
-/* ---------- data ---------- */
+                                      /* ---------- data ---------- */
 const data = JSON.parse(fs.readFileSync("data/fallback.json", "utf8"));
-data.avatar = fileUri("data/avatar.png") || fileUri("data/avatar-fallback.png"); // optional own photo, else stand-in; the live GitHub photo replaces both
+data.avatar = fileUri("data/avatar.png") || fileUri("data/avatar-fallback.png"); 
 data.projects.forEach((p) => (p.thumb = fileUri(p.thumb)));
 
 async function gh(path) {
@@ -66,8 +65,8 @@ await attempt("project cards", async () => {
   const out = [];
   for (const name of PROJECTS) {
     const r = await gh(`/repos/${USER}/${name}`);
-    let thumb = fileUri(`assets/thumbs/${name.toLowerCase()}.png`); // 1. your own image always wins
-    if (!thumb) try { // 2. the repo's custom social-preview image
+    let thumb = fileUri(`assets/thumbs/${name.toLowerCase()}.png`); 
+    if (!thumb) try { 
       const html = await (await fetch(`https://github.com/${USER}/${name}`, { headers: { "User-Agent": "theatiff-cards" } })).text();
       const m = html.match(/<meta property="og:image" content="([^"]+)"/);
       if (m && m[1].includes("repository-images.githubusercontent.com")) {
@@ -75,7 +74,7 @@ await attempt("project cards", async () => {
         if (im.ok && buf.byteLength < 450000) thumb = b64(buf, im.headers.get("content-type") || "image/png");
       }
     } catch {}
-    if (!thumb && r.homepage) try { // 3. a screenshot of the live website set on the repo
+    if (!thumb && r.homepage) try {
       const url = /^https?:/.test(r.homepage) ? r.homepage : "https://" + r.homepage;
       const im = await fetch(`https://image.thum.io/get/width/640/crop/400/noanimate/${url}`);
       const buf = await im.arrayBuffer(), type = im.headers.get("content-type") || "";
@@ -101,12 +100,12 @@ await attempt("contributions", async () => {
   let best = 0, run = 0;
   for (const d of days) { run = d.contributionCount ? run + 1 : 0; best = Math.max(best, run); }
   let cur = 0, i = days.length - 1;
-  if (days[i] && !days[i].contributionCount) i--; // today may not have activity yet
+  if (days[i] && !days[i].contributionCount) i--;
   for (; i >= 0 && days[i].contributionCount; i--) cur++;
   data.currentStreak = cur; data.bestStreak = best;
   data.weeks = weeks.slice(-52).map((w) => w.contributionDays.map((d) => d.contributionCount));
 });
-if (!data.weeks) { // offline stand-in: quiet history, recent burst ending with the current streak
+if (!data.weeks) {
   let s = 11; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
   const n = 52 * 7, cells = Array(n).fill(0);
   for (let k = 0; k < 120; k++) if (rnd() < 0.5) cells[n - 1 - k] = Math.ceil(rnd() * 8);
@@ -116,10 +115,10 @@ if (!data.weeks) { // offline stand-in: quiet history, recent burst ending with 
 }
 const rarity = data.stars >= 200 ? "LEGENDARY" : data.stars >= 50 ? "EPIC" : data.stars >= 10 ? "RARE" : "COMMON";
 
-/* ---------- shared SVG pieces ---------- */
+                               /* ---------- shared SVG pieces ---------- */
 const FONT = "'Segoe UI','Helvetica Neue',Arial,sans-serif";
 const MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Courier New',monospace";
-const NEON = ["#a855f7", "#38bdf8", "#4ade80", "#f472b6"]; // purple, blue, green, pink
+const NEON = ["#a855f7", "#38bdf8", "#4ade80", "#f472b6"];
 const INK = "#07080f", LABEL = "#7dd3fc", DIM = "#8b93b8", TEAL = "#2dd4bf";
 
 const defs = (W, H) => {
@@ -134,7 +133,7 @@ const defs = (W, H) => {
 };
 const sway = (amp = 5, dur = 7) => `<animateTransform attributeName="transform" type="translate" values="${-amp} 0;${amp} 0;${-amp} 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${dur}s" repeatCount="indefinite"/>`;
 const svg = (W, H, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" font-family="${FONT}"><title>${esc(title)}</title>${defs(W, H)}${body}</svg>`;
-// panel with the animated neon border
+                                      // panel with the animated neon border
 const panel = (W, H, title, body) => svg(W, H, title, `
 <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="22" fill="none" stroke="url(#neon)" stroke-width="5" opacity=".4" filter="url(#glow)"/>
 <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="22" fill="${INK}"/>${body}
@@ -148,7 +147,7 @@ const langIcon = (x, y, name, s = 20) => {
 };
 const photo = (x, y, w, h, href, yAlign = "YMin") => `<image x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMid${yAlign} slice" href="${href}" xlink:href="${href}"/>`;
 
-/* ---------- 1. hero: holo card + stats ---------- */
+                                 /* ---------- 1. hero: holo card + stats ---------- */
 function hero() {
   const W = 840, H = 452, cx = 64, cy = 36, cw = 336, ch = 380, px = cx + cw / 2, py = cy + ch;
   const langs = data.languages.slice(0, 3).map((l, i) => {
@@ -194,7 +193,7 @@ ${label(470, 96, "COLLECTOR'S EDITION · 2026", { size: 11.5 })}
 ${stat(0, fmt(data.stars), "STARS")}${stat(1, fmt(data.followers), "FOLLOWERS")}${stat(2, fmt(data.contributionsYear), "CONTRIBUTIONS")}${stat(3, String(data.currentStreak), "DAY STREAK")}`);
 }
 
-/* ---------- 2. collector profile card ---------- */
+                                     /* ---------- 2. collector profile card ---------- */
 function profile() {
   const W = 840, H = 224;
   const lines = wrap(INTRO, 62, 3).map((l, i) => `<text x="64" y="${116 + i * 23}" font-size="15" font-weight="600" fill="#9aa4c7">${esc(l)}</text>`).join("");
@@ -207,7 +206,7 @@ ${label(64, 196, `${data.location} · ${data.followers} followers · ${data.repo
   <circle r="70" fill="${INK}" stroke="url(#neon)" stroke-width="5"/>${photo(-62, -62, 124, 124, data.avatar).replace("<image", '<image clip-path="url(#av)"')}</g>`);
 }
 
-/* ---------- 3. project cards ---------- */
+                                        /* ---------- 3. project cards ---------- */
 function projects() {
   const W = 410, H = 200;
   const latest = [...data.projects].sort((a, b) => new Date(b.pushed || 0) - new Date(a.pushed || 0))[0]?.name;
@@ -228,7 +227,7 @@ ${chip}`;
   });
 }
 
-/* ---------- 4. powers ---------- */
+                                  /* ---------- 4. powers ---------- */
 function powers() {
   const W = 840, H = 300, L = data.languages.slice(0, 5), max = Math.max(...L.map((l) => l.pct), 1);
   const rows = L.map((l, i) => {
@@ -240,7 +239,7 @@ function powers() {
   return panel(W, H, "Powers: most used languages", `${label(64, 54, "POWERS")}${rows}`);
 }
 
-/* ---------- 5. season: compact full-year contribution activity (snake-style cells) ---------- */
+                                /* ---------- 5. season: ---------- */
 function season() {
   const W = 840, M = 40, gap = 3, cols = data.weeks.length, cs = (W - 2 * M - (cols - 1) * gap) / cols, oy = 78;
   const gridH = 7 * (cs + gap) - gap, sy = oy + gridH + 26, H = Math.round(sy + 64 + 30);
@@ -253,7 +252,7 @@ function season() {
   return panel(W, H, "Season: contribution activity", `${label(M, 54, "SEASON · LAST 12 MONTHS")}${cells}${stat(0, "CURRENT STREAK", `${data.currentStreak} days`, "#4ade80")}${stat(1, "BEST STREAK", `${data.bestStreak} days`, "#f472b6")}${stat(2, "CONTRIBUTIONS THIS YEAR", String(data.contributionsYear), "#38bdf8")}`);
 }
 
-/* ---------- write ---------- */
+                                   /* ---------- write ---------- */
 fs.mkdirSync("assets", { recursive: true });
 for (const f of fs.readdirSync("assets")) if (f.startsWith("project-")) fs.unlinkSync("assets/" + f); // drop cards for removed projects
 fs.writeFileSync("assets/hero.svg", hero());
