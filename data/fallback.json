@@ -1,0 +1,74 @@
+{
+  "name": "Atif Khan",
+  "location": "india",
+  "bio": "Hellow ! ! !",
+  "followers": 1,
+  "stars": 1,
+  "repoCount": 8,
+  "since": 2025,
+  "year": 2026,
+  "contributionsYear": 232,
+  "currentStreak": 4,
+  "bestStreak": 5,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "pct": 41
+    },
+    {
+      "name": "Jupyter Notebook",
+      "pct": 39
+    },
+    {
+      "name": "Java",
+      "pct": 6
+    },
+    {
+      "name": "HTML",
+      "pct": 5
+    },
+    {
+      "name": "Python",
+      "pct": 4
+    }
+  ],
+  "projects": [
+    {
+      "name": "theatiff",
+      "desc": "A snapshot of my technical journey in AI and Machine Learning, highlighting my skills and projects.",
+      "lang": null,
+      "stars": 1,
+      "forks": 0,
+      "pushed": null,
+      "thumb": null
+    },
+    {
+      "name": "Retro-Arcade",
+      "desc": "A collection of classic and modern 2D browser games built with JavaScript.",
+      "lang": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "pushed": null,
+      "thumb": "data/thumb-retro-arcade.png"
+    },
+    {
+      "name": "Perform-Predict",
+      "desc": "Machine learning web app that predicts school and college student performance using Python, Flask, and Scikit-learn.",
+      "lang": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushed": null,
+      "thumb": null
+    },
+    {
+      "name": "Resumify",
+      "desc": "AI-powered resume generator built using Ollama and DeepSeek-R1 to create tailored resumes.",
+      "lang": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "pushed": null,
+      "thumb": null
+    }
+  ],
+  "weeks": null
+}
