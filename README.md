@@ -28,10 +28,3 @@
 
 <!-- 5. SEASON: CONTRIBUTION ACTIVITY -->
 <img src="assets/season.svg" width="100%" alt="contribution activity (last 12 months)"/>
-
-<br/>
-
-<h2 align="center">🛠️ Technologies & Tools</h2>
-<img src="https://skillicons.dev/icons?i=python,js,ts,java,cpp,html,css,react,nodejs,express,mongodb,mysql,linux&theme=dark&perline=13" />
-<br/><br/>
-<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn,opencv,matlab,r,flask,fastapi,docker,git,github,vscode,postman&theme=dark&perline=13" />
