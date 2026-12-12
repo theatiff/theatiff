@@ -23,7 +23,7 @@
 </table>
 
 <!-- 4. POWERS -->
-<img src
+<im
 
 <br/>
 
