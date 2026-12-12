@@ -23,8 +23,6 @@
 </table>
 
 <!-- 4. POWERS -->
-<im
-
 <br/>
 
 <!-- 5. SEASON: CONTRIBUTION ACTIVITY -->
