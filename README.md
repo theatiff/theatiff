@@ -23,7 +23,7 @@
 </table>
 
 <!-- 4. POWERS -->
-<img src="asseowers.svg" width
+<img src="asseowers
 
 <br/>
 
