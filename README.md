@@ -23,7 +23,7 @@
 </table>
 
 <!-- 4. POWERS -->
-<img src="assets/powers.svg" width="100%" alt="Powers: most used languages"/>
+<img src="assets/powers.svg" width="100%" alt="Powers: most used lang
 
 <br/>
 
