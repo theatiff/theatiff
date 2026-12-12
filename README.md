@@ -23,7 +23,7 @@
 </table>
 
 <!-- 4. POWERS -->
-<img src="asseowers.svg" width="100%" alt="Powers: m 
+<img src="asseowers.svg" width="100%" alt
 
 <br/>
 
