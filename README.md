@@ -3,10 +3,8 @@
 <br/>
 <!-- 2. COLLECTOR PROFILE CARD -->
 <img src="assets/profile.svg" width="100%" alt="Collector card"/>
-
 <br/>
 <!-- 3. PROJECT CARDS -->
-
 <table>
   <tr>
     <td><a href="https://github.com/theatiff/theatiff"><img src="assets/project-theatiff.svg" width="410" alt="theatiff"/></a></td>
