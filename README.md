@@ -15,9 +15,7 @@
     <td><a href="https://github.com/theatiff/Resumify"><img src="assets/project-resumify.svg" width="410" alt="Resumify"/></a></td>
   </tr>
 </table>
-
 <!-- 4. POWERS -->
 <br/>
-
 <!-- 5. SEASON: CONTRIBUTION ACTIVITY -->
 <img src="assets/season.svg" width="100%" alt="contribution activity (last 12 months)"/>
